@@ -1,0 +1,71 @@
+.greeting {
+    margin: 40px 40px;
+}
+
+main {
+    width: 100%;
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 0 15px;
+
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 20px;
+}
+
+main .post {
+    width: 100%;
+    padding: 20px;
+    border: 1px solid;
+    border-radius: 10px;
+    position: relative;
+}
+
+main .post .title,
+main .post h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+main .post .post-content {
+    line-height: 1.6;
+    margin-bottom: 15px;
+    overflow-wrap: break-word;
+}
+
+main .post .username {
+    display: block;
+    font-size: 13px;
+}
+
+main .post h5 {
+    margin: 5px 0 0;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+main .post .infos {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: gray;
+}
+
+main .post button {
+    margin-top: 15px;
+}
+
+main .post-locked {
+    border-color: rgba(0, 0, 0, 0.6);
+    color: rgba(0, 0, 0, 0.6);
+}
+
+main .post .options {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    border-radius: 7px;
+    padding: 7px 10px;
+    margin-top: 0;
+}

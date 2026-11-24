@@ -1,0 +1,81 @@
+/* Main profile */
+.profile {
+    width: 100%;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 15px;
+    box-sizing: border-box;
+}
+
+/* Profile header */
+.profile-header {
+    padding: 25px;
+    margin-bottom: 30px;
+
+    border: 1px solid;
+    border-radius: 12px;
+}
+
+.profile-header h1 {
+    font-size: 26px;
+    margin: 0 0 12px;
+}
+
+.profile-header p {
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+/* Posts section */
+.profile-posts {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.profile-posts h2 {
+    font-size: 21px;
+    margin: 0;
+}
+
+/* Individual post */
+.profile-posts .post {
+    padding: 20px;
+    border: 1px solid;
+    border-radius: 10px;
+}
+
+.profile-posts .post h3 {
+    font-size: 18px;
+    margin: 0 0 12px;
+}
+
+.profile-posts .post p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+    overflow-wrap: break-word;
+}
+
+.profile-posts .post span {
+    display: inline-block;
+    font-size: 13px;
+    margin-right: 10px;
+}
+
+/* Delete button */
+.profile-posts .post button {
+    display: block;
+    margin-top: 15px;
+    padding: 8px 14px;
+    border: 1px solid;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.profile .profile-header .count {
+    background-color: black;
+    border-radius: 5px;
+    color: white;
+    font-size: 14px;
+    padding: 4px 7px;
+}
