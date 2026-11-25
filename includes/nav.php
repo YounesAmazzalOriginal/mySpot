@@ -1,26 +1,24 @@
-
 <nav>
-    <ul class="nav-links">
+    <h2 class="nav-brand"><a href="index.php">Social media</a></h2>
 
-        <li><a href="index.php">Home</a></li>
+    <ul>
 
-        <?php if (isset($_SESSION["username"])): ?>
-
-            <li><a href="publish.php">Publish</a></li>
-
-        <?php endif; ?>
-
-    </ul>
-
-    <ul class="nav-auth">
+        <li><a href="index.php" class="nav-link">Home</a></li>
 
         <?php if (isset($_SESSION["username"])): ?>
+
+            <li><a href="publish.php">Add post</a></li>
+
+            <li class="profile">
+                <a href="profile.php" class="nav-avatar">
+                    <?php echo htmlspecialchars(strtoupper(substr($_SESSION["username"], 0, 2))) ?>
+                </a>
+            </li>
 
             <li>
                 <form action="logout.php" method="POST">
-                    <button type="submit">Logout</button>
+                    <button type="submit" class="style1">Logout</button>
                 </form>
-                <button class="style1"><a href="profile.php">Profile</a></button>
             </li>
 
         <?php else: ?>

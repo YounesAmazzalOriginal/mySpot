@@ -4,10 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>publish post</title>
-
-    <!-- css -->
-    <link rel="stylesheet" href="assets/css/global.css">
-    <link rel="stylesheet" href="assets/css/nav.css">
+    <?php require "includes/head.php"?>
     <link rel="stylesheet" href="assets/css/publish.css">
 </head>
 <body>
