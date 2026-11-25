@@ -1,5 +1,6 @@
+
 .greeting {
-    margin: 40px 40px;
+    margin: 40px;
 }
 
 main {
@@ -7,6 +8,7 @@ main {
     max-width: 750px;
     margin: 30px auto;
     padding: 0 15px;
+    box-sizing: border-box;
 
     display: flex;
     flex-direction: column-reverse;
@@ -16,6 +18,7 @@ main {
 main .post {
     width: 100%;
     padding: 20px;
+    box-sizing: border-box;
     border: 1px solid;
     border-radius: 10px;
     position: relative;
@@ -54,6 +57,7 @@ main .post .infos {
 
 main .post button {
     margin-top: 15px;
+    cursor: pointer;
 }
 
 main .post-locked {
@@ -68,4 +72,66 @@ main .post .options {
     border-radius: 7px;
     padding: 7px 10px;
     margin-top: 0;
+}
+
+/* Comments */
+
+main .post .comments {
+    margin-top: 20px;
+    padding-top: 15px;
+    max-height: 200px;
+    overflow-y: scroll;
+}
+
+main .post .comments h4 {
+    margin: 0 0 15px;
+}
+
+main .post .comment {
+    padding: 12px;
+    border: 1px solid;
+    border-radius: 7px;
+    margin-bottom: 10px;
+}
+
+main .post .comment-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+main .post .comment p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+main .post .comment-form {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0px;
+}
+
+main .post .comment-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid;
+    border-radius: 6px;
+}
+
+main .post .comment-form button {
+    margin-top: 0;
+}
+
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background-color: gray;
+    border-radius: 10px;
 }

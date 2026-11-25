@@ -49,18 +49,7 @@
         <section class="profile-posts">
             <h2>Posts</h2>
 
-            <?php foreach ($posts as $post): ?>
-            <article class="post">
-                <h3><?php echo htmlspecialchars($post["title"]) ?></h3>
-                <p><?php echo htmlspecialchars($post["content"]) ?></p>
-                <span>@<?php echo htmlspecialchars($post["username"]) ?></span>
-                <span><?php echo htmlspecialchars(date("Y/M/d", strtotime($post["post_created_at"]))) ?></span>
-                <form action="actions/delete-post.php" method="post">
-                    <input type="hidden" name="post_id" value="<?php echo $post["id_post"]; ?>">
-                    <button type="submit" class="options">Delete</button>
-                </form>
-            </article>
-            <?php endforeach; ?>
+
 
         </section>
         <?php endif; ?>
