@@ -1,51 +1,78 @@
-form {
-    width: 100%;
-    max-width: 600px;
-    margin: 50px auto;
-    padding: 30px;
-    box-sizing: border-box;
-
+.publish-form {
     display: flex;
     flex-direction: column;
-
-    border: 1px solid;
-    border-radius: 12px;
-}
-
-form label {
-    font-size: 14px;
-    font-weight: 600;
-}
-
-form input,
-form textarea {
+    gap: 20px;
     width: 100%;
-    padding: 12px;
-    box-sizing: border-box;
-
-    border: 1px solid;
-    border-radius: 7px;
-    outline: none;
-
-    font-family: inherit;
-    font-size: 14px;
+    max-width: 600px;
+    margin: 60px auto;
+    padding: 32px 28px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
 }
 
-form textarea {
+.publish-form h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+.publish-form div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.publish-form textarea {
     min-height: 180px;
+    padding: 11px 14px;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+    color: var(--text);
+    line-height: 1.5;
+    outline: none;
     resize: vertical;
-    line-height: 1.6;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-form input:focus,
-form textarea:focus {
-    border-width: 2px;
+.publish-form textarea::placeholder {
+    color: var(--secondary);
+    opacity: 0.6;
 }
 
-form button {
-    padding: 12px;
-    border: 1px solid;
-    border-radius: 7px;
-    cursor: pointer;
+.publish-form textarea:hover {
+    border-color: var(--secondary);
+}
+
+.publish-form textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.publish-form button {
+    margin-top: 6px;
+}
+
+.publish-signup {
+    display: block;
+    width: fit-content;
+    margin: 60px auto;
+    color: var(--primary);
     font-weight: 600;
+}
+
+.publish-signup:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .publish-form {
+        margin: 30px 16px;
+        padding: 24px 20px;
+        width: auto;
+    }
 }

@@ -13,7 +13,7 @@ CREATE TABLE users (
 
 CREATE TABLE posts (
     id_post INT AUTO_INCREMENT PRIMARY KEY,
-    title VARCHAR(255) NOT NULL,
+    title VARCHAR(255) NULL,
     content TEXT NOT NULL,
     post_created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );

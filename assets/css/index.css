@@ -1,22 +1,19 @@
-/* ---------- Greeting ---------- */
 .greeting {
     margin: var(--margin-title);
 }
 
-/* ---------- Feed ---------- */
 .feed {
     display: flex;
-    flex-direction: column;
+    flex-direction: column-reverse;
     gap: 24px;
     width: 100%;
     max-width: 680px;
-    margin: 0 auto;
+    margin: 40px auto;
     padding: 0 20px 60px;
 }
 
-/* ---------- Post ---------- */
 .post {
-    background: var(--background);
+    background-color: var(--background);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow);
@@ -44,6 +41,7 @@
     font-size: 0.85rem;
     font-weight: 500;
     color: var(--primary);
+    margin-bottom: 10px;
 }
 
 .post-content {
@@ -69,23 +67,21 @@
 }
 
 .post-comments-btn:hover {
-    background: var(--primary-extra-light);
+    background-color: var(--primary-extra-light);
     color: var(--primary);
 }
 
-/* ---------- Comments section ---------- */
 .comments {
     margin-top: 16px;
 }
 
-.comments-title {
+/* .comments-title {
     font-size: 0.9rem;
     font-weight: 600;
     color: var(--secondary);
     margin-bottom: 12px;
-}
+} */
 
-/* ---------- Add comment form ---------- */
 .comment-form {
     display: flex;
     gap: 8px;
@@ -95,7 +91,7 @@
 .comment-input {
     flex: 1;
     padding: 10px 14px;
-    background: var(--input-bg);
+    background-color: var(--input-bg);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     font-size: 0.9rem;
@@ -111,7 +107,7 @@
 
 .comment-send {
     padding: 10px 18px;
-    background: var(--primary);
+    background-color: var(--primary);
     color: var(--button-color);
     border-radius: var(--radius-md);
     font-size: 0.9rem;
@@ -120,17 +116,14 @@
 }
 
 .comment-send:hover {
-    background: var(--primary-dark);
+    background-color: var(--primary-dark);
 }
 
-/* ---------- Comment list (scrollable) ---------- */
 .comment-list {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    max-height: 280px;          /* change to show more or fewer comments */
     overflow-y: auto;
-    padding-right: 6px;         /* space between comments and scrollbar */
     scrollbar-width: thin;
     scrollbar-color: var(--primary-light) transparent;
 }
@@ -140,20 +133,18 @@
 }
 
 .comment-list::-webkit-scrollbar-track {
-    background: transparent;
+    background-color: transparent;
 }
 
 .comment-list::-webkit-scrollbar-thumb {
-    background: var(--primary-light);
+    background-color: var(--primary-light);
     border-radius: 999px;
 }
 
-/* ---------- Single comment (the <li>) ---------- */
 .comment {
-    background: var(--primary-extra-light);
+    background-color: var(--primary-extra-light);
     border-radius: var(--radius-md);
     padding: 12px 14px;
-    flex-shrink: 0;             /* keeps comments from being squashed when the list scrolls */
 }
 
 .comment-header {
@@ -178,7 +169,6 @@
     line-height: 1.5;
 }
 
-/* ---------- Delete comment ---------- */
 .comment-delete-form {
     margin-top: 8px;
     text-align: right;
@@ -194,5 +184,5 @@
 }
 
 .comment-delete:hover {
-    background: #FEE2E2;
+    background-color: #FEE2E2;
 }
