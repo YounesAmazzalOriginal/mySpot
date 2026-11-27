@@ -27,25 +27,39 @@
     <main class="profile">
         <?php if (isset($_SESSION["username"])): ?>
         <section class="profile-header">
-            <h1><?php echo htmlspecialchars($user["username"]) ?></h1>
-            <p><?php echo htmlspecialchars($user["username"]) ?></p>
-            <span><?php echo htmlspecialchars(date("Y/M/d H:i:s", strtotime($user["created_at"]))) ?></span>
-            <span class="count">
-                <?php
-                    if (count($posts) == 1) {
-                        echo count($posts) . " Post";
-                    } else {
-                        echo count($posts) . " Posts";
-                    }
-                ?>
-            </span>
+            <div class="profile-avatar">
+                <?php echo htmlspecialchars(strtoupper(substr($user["username"], 0, 1))); ?>
+            </div>
+            <div class="profile-info">
+                <h1><?php echo htmlspecialchars($user["username"]); ?></h1>
+                <p class="profile-handle">@<?php echo htmlspecialchars($user["username"]); ?></p>
+                <div class="profile-meta">
+                    <span class="profile-joined">
+                        Joined <?php echo htmlspecialchars(date("Y/M/d", strtotime($user["created_at"]))); ?>
+                    </span>
+                    <span class="count">
+                        <?php echo count($posts) . (count($posts) == 1 ? " Post" : " Posts"); ?>
+                    </span>
+                </div>
+            </div>
         </section>
 
         <section class="profile-posts">
             <h2>Posts</h2>
 
+            <?php if (count($posts) === 0): ?>
+                <p class="profile-empty">No posts yet.</p>
+            <?php endif; ?>
 
-
+            <?php foreach ($posts as $post): ?>
+                <article class="post">
+                    <h3><?php echo htmlspecialchars($post["title"]); ?></h3>
+                    <time class="post-date" datetime="<?php echo htmlspecialchars($post["post_created_at"]); ?>">
+                        <?php echo htmlspecialchars(date("Y/M/d H:i", strtotime($post["post_created_at"]))); ?>
+                    </time>
+                    <p><?php echo htmlspecialchars($post["content"]); ?></p>
+                </article>
+            <?php endforeach; ?>
         </section>
         <?php endif; ?>
     </main>

@@ -11,6 +11,11 @@
     $stmt = $pdo->prepare($sql2);
     $stmt->execute();
     $comments = $stmt->fetchAll();
+
+    $sql3 = "SELECT * FROM comment_responses";
+    $stmt = $pdo->prepare($sql3);
+    $stmt->execute();
+    $responses = $stmt->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -76,12 +81,42 @@
 
                         <p class="comment-text"><?php echo $comment["content"] ?></p>
 
+
+                        <?php if (isset($_SESSION["username"]) && $comment["username"] == $_SESSION["username"]): ?>
                         <form action="actions/delete-post.php" method="post" class="comment-delete-form">
                             <input type="hidden" name="id_comment" value="<?php echo $comment['id_comment']; ?>">
                             <button type="submit" class="comment-delete">
                                 <i class="fa-solid fa-trash"></i>
                             </button>
                         </form>
+                        <?php endif; ?>
+                        <!-- response -->
+                        <form action="actions/comments-reply-process.php" method="post" class="reply-form">
+                            <input type="hidden" name="id_comment" value="<?php echo $comment["id_comment"]; ?>">
+                            <input type="text" name="content" class="comment-input" placeholder="Write a comment...">
+                            <button type="submit" class="comment-reply-send">reply</button>
+                        </form>
+                        <div class="reply-list">
+                            <?php foreach ($responses as $response): ?>
+                            <?php if ($response["id_comment"] == $comment["id_comment"]): ?>
+                            <div class="reply">
+                                <strong class="reply-author">@<?php echo htmlspecialchars($response["username"]); ?></strong>
+                                <span class="reply-to">reply to @<?php echo htmlspecialchars($comment["username"]); ?> :</span>
+                                <span class="reply-text"><?php echo htmlspecialchars($response["content"]); ?></span>
+                                <time class="reply-date"><?php echo htmlspecialchars($response["comment_created_at"]); ?></time>
+
+                                <?php if (isset($_SESSION["username"]) && $response["username"] == $_SESSION["username"]): ?>
+                                <form action="actions/delete-response.php" method="post" class="reply-delete-form">
+                                    <input type="hidden" name="id_response" value="<?php echo $response['id_response']; ?>">
+                                    <button type="submit" class="comment-delete">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </form>
+                                <?php endif; ?>
+                            </div>
+                            <?php endif; ?>
+                            <?php endforeach; ?>
+                        </div>
                     </li>
                     <?php endif; ?>
                     <?php endforeach; ?>

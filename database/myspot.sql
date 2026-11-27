@@ -27,3 +27,13 @@ CREATE TABLE comments (
 
     FOREIGN KEY (post_id) REFERENCES posts(id_post)
 );
+
+CREATE TABLE comment_responses (
+    id_response INT AUTO_INCREMENT PRIMARY KEY,
+    content TEXT NOT NULL,
+    username VARCHAR(50) NOT NULL,
+    id_comment INT NOT NULL,
+    comment_created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (id_comment) REFERENCES comments(id_comment)
+);

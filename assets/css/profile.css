@@ -1,32 +1,81 @@
-/* Main profile */
+/* ---------- Main profile ---------- */
 .profile {
     width: 100%;
     max-width: 800px;
     margin: 40px auto;
-    padding: 0 15px;
-    box-sizing: border-box;
+    padding: 0 20px 60px;
 }
 
-/* Profile header */
+/* ---------- Profile header ---------- */
 .profile-header {
-    padding: 25px;
-    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px;
+    margin-bottom: 32px;
+    background: var(--background-color);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+}
 
-    border: 1px solid;
-    border-radius: 12px;
+.profile-avatar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
 }
 
 .profile-header h1 {
-    font-size: 26px;
-    margin: 0 0 12px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
 }
 
-.profile-header p {
-    margin: 6px 0;
-    font-size: 14px;
+.profile-handle {
+    font-size: 0.9rem;
+    color: var(--primary);
+    font-weight: 500;
 }
 
-/* Posts section */
+.profile-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.profile-joined {
+    font-size: 0.8rem;
+    color: var(--secondary);
+}
+
+.profile .profile-header .count {
+    padding: 4px 10px;
+    background: var(--primary-extra-light);
+    border: 1px solid var(--primary-soft);
+    border-radius: 999px;
+    color: var(--primary-dark);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* ---------- Posts section ---------- */
 .profile-posts {
     display: flex;
     flex-direction: column;
@@ -34,48 +83,99 @@
 }
 
 .profile-posts h2 {
-    font-size: 21px;
-    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
 }
 
-/* Individual post */
+/* ---------- Individual post ---------- */
 .profile-posts .post {
-    padding: 20px;
-    border: 1px solid;
-    border-radius: 10px;
+    padding: 20px 24px;
+    background: var(--background-color);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s;
+}
+
+.profile-posts .post:hover {
+    box-shadow: var(--shadow-hover);
 }
 
 .profile-posts .post h3 {
-    font-size: 18px;
-    margin: 0 0 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 4px;      /* was 10px, the date sits right under the title */
+}
+
+.profile-posts .post .post-date {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 0.8rem;
+    color: var(--secondary);
 }
 
 .profile-posts .post p {
     line-height: 1.6;
-    margin-bottom: 15px;
     overflow-wrap: break-word;
 }
 
 .profile-posts .post span {
     display: inline-block;
-    font-size: 13px;
+    font-size: 0.8rem;
+    color: var(--secondary);
     margin-right: 10px;
 }
 
-/* Delete button */
+/* ---------- Delete button ---------- */
 .profile-posts .post button {
-    display: block;
-    margin-top: 15px;
+    display: inline-block;
+    margin-top: 10px;
     padding: 8px 14px;
-    border: 1px solid;
-    border-radius: 6px;
-    cursor: pointer;
+    border: 1px solid var(--danger);
+    border-radius: var(--radius-sm);
+    color: var(--danger);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s;
 }
 
-.profile .profile-header .count {
-    background-color: black;
-    border-radius: 5px;
-    color: white;
-    font-size: 14px;
-    padding: 4px 7px;
+.profile-posts .post button:hover {
+    background: var(--danger);
+    color: var(--button-color);
+}
+
+/* ---------- Empty state ---------- */
+.profile-empty {
+    padding: 30px;
+    text-align: center;
+    color: var(--secondary);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-lg);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 480px) {
+    .profile {
+        margin: 24px auto;
+        padding: 0 12px 40px;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-info {
+        align-items: center;
+    }
+
+    .profile-meta {
+        justify-content: center;
+    }
+
+    .profile-posts .post {
+        padding: 16px;
+    }
 }
