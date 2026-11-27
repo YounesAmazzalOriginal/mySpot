@@ -66,9 +66,12 @@
             <section class="comments">
                 <form action="actions/comments-process.php" method="post" class="comment-form">
                     <input type="hidden" name="post_id" value="<?php echo $post["id_post"]; ?>">
+                    <?php if (isset($_SESSION["username"])): ?>
                     <input type="text" name="content" class="comment-input" placeholder="Write a comment...">
-                    <button type="submit" class="comment-send">Send</button>
+                    <button type="submit" class="comment-send style1">Send</button>
+                    <?php endif; ?>
                 </form>
+
 
                 <ul class="comment-list">
                     <?php foreach ($comments as $comment): ?>
@@ -91,11 +94,13 @@
                         </form>
                         <?php endif; ?>
                         <!-- response -->
+                        <?php if (isset($_SESSION["username"])): ?>
                         <form action="actions/comments-reply-process.php" method="post" class="reply-form">
                             <input type="hidden" name="id_comment" value="<?php echo $comment["id_comment"]; ?>">
                             <input type="text" name="content" class="comment-input" placeholder="Write a comment...">
-                            <button type="submit" class="comment-reply-send">reply</button>
+                            <button type="submit" class="comment-reply-send style2">reply</button>
                         </form>
+                        <?php endif; ?>
                         <div class="reply-list">
                             <?php foreach ($responses as $response): ?>
                             <?php if ($response["id_comment"] == $comment["id_comment"]): ?>

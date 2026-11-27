@@ -1,5 +1,16 @@
 <nav>
-    <h2 class="nav-brand"><a href="index.php">Social media</a></h2>
+    <!-- <h2 class="nav-brand"><a href="index.php">mySpot</a></h2> -->
+    <h2 class="nav-brand">
+        <a href="index.php">
+            <span>m</span>
+            <span>y</span>
+            <span>S</span>
+            <span>p</span>
+            <span>o</span>
+            <span>t</span>
+        </a>
+    </h2>
+
 
     <ul>
 

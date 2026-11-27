@@ -39,7 +39,6 @@ button {
 
     --success: #16A34A;
     --danger: #DC2626;
-    --warning: #D97706;
 
     --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     --shadow-hover: 0 4px 14px rgba(15, 23, 42, 0.10);
@@ -90,6 +89,20 @@ button.style1:hover::after {
     width: 100%;
 }
 
+button.style2 {
+    padding: 8px 14px;
+    background: transparent;
+    border: 1px solid var(--primary);
+    border-radius: var(--radius-md);
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s;
+}
+button.style2:hover {
+    background: var(--primary);
+    color: var(--button-color);
+}
 
 label {
     font-size: 0.85rem;
@@ -111,10 +124,26 @@ input::placeholder {
     color: var(--secondary);
     opacity: 0.6;
 }
-input:hover {
+input:disabled, button:disabled {
+    cursor: no-drop;
+    opacity: 0.6;
+}
+input:not(:disabled):hover {
     border-color: var(--secondary);
 }
 input:focus {
     border-color: var(--primary);
     box-shadow: 0 0 0 3px var(--primary-soft);
+}
+input:valid:not(:placeholder-shown) {
+    border-color: var(--success);
+}
+
+input:invalid:not(:placeholder-shown) {
+    border-color: var(--danger);
+}
+
+.error {
+    color: var(--danger);
+    font-size: 12px;
 }

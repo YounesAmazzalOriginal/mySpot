@@ -17,6 +17,10 @@
         <div>
             <label for="password">password</label>
             <input type="password" placeholder="password" id="password" name="password" required>
+            <?php if (isset($_SESSION["login_error"])): ?>
+                <p class="error">Username or password is incorrect.</p>
+                <?php unset($_SESSION["login_error"]); ?>
+            <?php endif; ?>
         </div>
         <button type="submit" class="style1">login</button>
     </form>

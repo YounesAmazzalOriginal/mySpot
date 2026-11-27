@@ -1,10 +1,9 @@
 <?php
 session_start();
 require_once __DIR__ . "/../config/database.php";
-$username_or_pass_correct = false;
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $username = $_POST["username"];
+    $username = trim($_POST["username"]);
     $password = $_POST["password"];
 
     $sql  = "SELECT * FROM users WHERE username = ?";
@@ -14,13 +13,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if ($user && password_verify($password, $user["password"])) {
-        $username_or_pass_correct = true;
-        $_SESSION["username"]     = $username;
+        session_regenerate_id(true);
+
+        $_SESSION["username"] = $username;
 
         header("Location: ../index.php");
         exit;
-
     } else {
-        echo "username or password not correct";
+        $_SESSION["login_error"] = true;
+
+        header("Location: ../login.php");
+        exit;
     }
 }
