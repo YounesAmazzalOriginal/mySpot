@@ -1,5 +1,5 @@
 /* ---------- Main profile ---------- */
-.profile {
+main.profile {
     width: 100%;
     max-width: 800px;
     margin: 40px auto;
@@ -13,7 +13,7 @@
     gap: 20px;
     padding: 24px;
     margin-bottom: 32px;
-    background: var(--background-color);
+    background: var(--background);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow);
@@ -65,7 +65,7 @@
     color: var(--secondary);
 }
 
-.profile .profile-header .count {
+main.profile .profile-header .count {
     padding: 4px 10px;
     background: var(--primary-extra-light);
     border: 1px solid var(--primary-soft);
@@ -92,7 +92,7 @@
 /* ---------- Individual post ---------- */
 .profile-posts .post {
     padding: 20px 24px;
-    background: var(--background-color);
+    background: var(--background);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow);
@@ -106,7 +106,7 @@
 .profile-posts .post h3 {
     font-size: 1.1rem;
     font-weight: 700;
-    margin-bottom: 4px;      /* was 10px, the date sits right under the title */
+    margin-bottom: 4px;      /* the date sits right under the title */
 }
 
 .profile-posts .post .post-date {
@@ -157,7 +157,7 @@
 
 /* ---------- Small screens ---------- */
 @media (max-width: 480px) {
-    .profile {
+    main.profile {
         margin: 24px auto;
         padding: 0 12px 40px;
     }

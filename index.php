@@ -43,6 +43,15 @@
 
             <p class="post-content"><?php echo $post["content"] ?></p>
 
+            <?php if (isset($_SESSION["username"]) && $post["username"] == $_SESSION["username"]): ?>
+            <form action="actions/delete-post.php" method="post" class="delete-post">
+                <input type="hidden" name="id_post" value="<?php echo $post['id_post']; ?>">
+                <button type="submit" class="post-delete">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </form>
+            <?php endif; ?>
+
             <footer class="post-actions">
                 <button type="button" class="post-comments-btn">
                     <?php
